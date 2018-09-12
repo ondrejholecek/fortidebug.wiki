@@ -54,7 +54,7 @@ Besides the standard command line parameters that most utilities share, followin
 
 # Output file
 
-The output is always appended (ie. it is never automatically truncated). The format is "JSON Line", meaning that each command output is a separate JSON structure on its own line.
+The output is always appended (ie. it is never automatically truncated). The format is "JSON Lines", meaning that each command output is a separate JSON structure on its own line.
 
 The structure contains a hash array with following elements:
 - `command` Full command that was executed (including inline replacements and parameters).
@@ -86,4 +86,4 @@ The structure contains a hash array with following elements:
 
 1. How to read the compressed output file on Windows?
 
-   The output file is bzip2 compressed. You can install any utility that supports this format to decompress it and then open in a text editor. The one that was tested is [[https://www.7-zip.org/]].
+   The output file is [bzip2](https://en.wikipedia.org/wiki/Bzip2) compressed text file with [JSON Lines](http://jsonlines.org/) structure. You can install any utility that supports this format to decompress it and then open in a text editor. The one that was tested is [[https://www.7-zip.org/]].
