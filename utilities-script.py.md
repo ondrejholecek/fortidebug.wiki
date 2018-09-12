@@ -80,10 +80,15 @@ The structure contains a hash array with following elements:
   
   The main reason for this element is to save some specific device state when the command was executed. For example when some command output depends on previously executed commands. The parameter usually has to be set manually in the XML script and its meaning is not standardised.
 
+# XML script file format
 
+todo
 
 # FAQ
+1. How do I know what commands will be executed on my device?
 
-1. How to read the compressed output file on Windows?
+   You can open the script file in your favourite XML editor (built-in XML viewer in Chrome or Firefox will do well). If you got the URL, you can download it first. The syntax is quite self-explanatory and you can refer to [XML script file format section](https://github.com/ondrejholecek/fortimonitor/wiki/utilities-script.py/xml-script-file-format) if you have any doubts.
+
+2. How to read the compressed output file on Windows?
 
    The output file is [bzip2](https://en.wikipedia.org/wiki/Bzip2) compressed text file with [JSON Lines](http://jsonlines.org/) structure. You can install any utility that supports this format to decompress it and then open in a text editor. The one that was tested is [[https://www.7-zip.org/]].
