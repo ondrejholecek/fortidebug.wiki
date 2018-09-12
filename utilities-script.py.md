@@ -1,22 +1,20 @@
-# script.py
-
-## Summary
+# Summary
 
 This utility executes custom commands as defined in provided XML file.
 
 The XML file can contain simple or more complex commands, it can conditionally execute some parts based on remote FortiOS version, run internal parses and use their results, save and operated based on user define parameters, etc.
 
-## Usage
+# Usage
 
 Besides the standard command line parameters that most utilities share, following local commands are recognized:
 
-### Action parameters - exactly one of these must be specified:
+## Action parameters - exactly one of these must be specified:
 
 * `--list` Checks what cycle names are available in the file referenced by `--script` option and shown a simple description as specified within the file.
 
 * `--cycle` Runs the cycle specified by its name. This option can be used multiple times to run more different cycles (sequentially). If `--cycle-time` option is also used (see bellow), this time is counted for all cycles together.
 
-### Mandatory parameters:
+## Mandatory parameters:
 
 * `--script` Path to the XML script to process. If the path is simple filesystem path, that file is loaded directly. It can also be a URL, in which case this is first downloaded and then executed in the same way as if it was a local file. 
 
@@ -25,13 +23,13 @@ Besides the standard command line parameters that most utilities share, followin
    For URLs, at least HTTP and HTTPs protocols are supported (HTTPs is strongly recommended due to sensitive nature of the script - the commands are not restricted anyhow). There are some URL that are usable by anybody:
    * [[https://scripts.fortimonitor.com/global/latest.xml]] - Contains general troubleshooting commands for many different subsystems on FortiOS. It automatically redirects to the latest version.
 
-### Not-so-optional parameters:
+## Not-so-optional parameters:
 
 * `--output` If used, the output of each command is appended to the specified file. The format of the file is "JSON Line". See the "Output file" section for detailed format description.
 
    This option should be used most of the time when you plan to analyse the commands output later (like when sending the output file to the support).
 
-### Optional parameters:
+## Optional parameters:
 
 * `--cycle-time` Minimal time (in seconds) one big cycle can run. If the cycle finished before this time, the next cycle will be delayed until the rest of the `--cycle-time` passes. If the last cycle took more time than this minimum, the next cycle is started immediately.
 
@@ -50,7 +48,7 @@ Besides the standard command line parameters that most utilities share, followin
 * `--quiet` By default (without using this option) the output of each command is written to the standard program output. This is mainly to see the progress of the script and it is not meant for saving the output (see `--output` option). If `--quiet` is specified, output of the commands will not be shown and only debug and error messages will be printed on the console.
 
 
-## Output file
+# Output file
 
 The output is always appended (ie. it is never automatically truncated). The format is "JSON Line", meaning that each command output is a separate JSON structure on its own line.
 
