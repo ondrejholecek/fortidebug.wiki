@@ -44,8 +44,8 @@ Besides the standard command line parameters that most utilities share, followin
    It can be useful for example when the script focuses on specific network interface, but it is unknown which interface it should be when the script is being written. 
 
    Following formats are recognized:
-   * "s:name:value" - Parameter called "name" will have the simple string "value". Example: "s:test:value".
-   * "l:name:delimiter:value1,value2,..." - Parameter called "name" will be a list of strings. The delimiter is used to control how to split the values. For example "l:test:,:v1,v2,v3" means that the parameter "test" will contain values "v1", "v2" and "v3".
+   * `s:name:value` Parameter called "name" will have the simple string "value". Example: "s:test:value".
+   * `l:name:delimiter:value1,value2,...` Parameter called "name" will be a list of strings. The delimiter is used to control how to split the values. For example "l:test:,:v1,v2,v3" means that the parameter "test" will contain values "v1", "v2" and "v3".
 
 * `--quiet` By default (without using this option) the output of each command is written to the standard program output. This is mainly to see the progress of the script and it is not meant for saving the output (see `--output` option). If `--quiet` is specified, output of the commands will not be shown and only debug and error messages will be printed on the console.
 
