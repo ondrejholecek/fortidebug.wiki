@@ -79,3 +79,11 @@ The structure contains a hash array with following elements:
 - `parameters` Hash array of the parameters at the time the command was executed. Be aware that only parameters with name starting with `>` character are saved (without the `>` character).
   
   The main reason for this element is to save some specific device state when the command was executed. For example when some command output depends on previously executed commands. The parameter usually has to be set manually in the XML script and its meaning is not standardised.
+
+
+
+# FAQ
+
+1. How to read the compressed output file on Windows?
+
+   The output file is bzip2 compressed. You can install any utility that supports this format to decompress it and then open in a text editor. The one that was tested is [[https://www.7-zip.org/]].
