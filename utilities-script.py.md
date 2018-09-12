@@ -66,6 +66,12 @@ The structure contains a hash array with following elements:
 
   This can either be time on the FortiGate device (default) or the local time on the computer running the script (see `--time-source` option shared by most of the utilities). The time format can also vary as specified by the shared option `--time-format` (by default it is human readable timestamp with the UTC offset).
 
+- `flags` Used to describe operation parameters of the script. Currently following flags are saved:
+   - `time_source` Value of `--time-source` option used when the script was started.
+   - `time_format` Value of `--time-format` option used when the script was started.
+   - `filename` Script file or URL specified on the command line.
+   - `real_filename` Script final URL after all redirections.
+
 - `parameters` Hash array of the parameters at the time the command was executed. Be aware that only parameters with name starting with `>` character are saved (without the `>` character).
   
   The main reason for this element is to save some specific device state when the command was executed. For example when some command output depends on previously executed commands. The parameter usually has to be set manually in the XML script and its meaning is not standardised.
