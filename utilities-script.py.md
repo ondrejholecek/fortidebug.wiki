@@ -33,7 +33,7 @@ Besides the standard command line parameters that most utilities share, followin
 
 * `--compress` By default the `--output` file is compressed using bzip2 algorithm. This option specifies the number of outputs to be buffered before they are compressed and written to the output file. By default it is saved every 10 outputs and the resulting file is about 20 % of the uncompressed file. To disable compression completely use 0.
 
-   If the program is terminated nicely (using CTRL+c), the latest buffer is also saved. However, if the program crashes for some reason, the unsaved data is lost, so set the number reasonably.
+   If the program is terminated nicely (using CTRL+c, also on Windows - closing the window does not work correctly), the latest buffer is also saved. However, if the program crashes for some reason, the unsaved data is lost, so set the number reasonably.
 
 * `--cycle-time` Minimal time (in seconds) one big cycle can run. If the cycle finished before this time, the next cycle will be delayed until the rest of the `--cycle-time` passes. If the last cycle took more time than this minimum, the next cycle is started immediately.
 
