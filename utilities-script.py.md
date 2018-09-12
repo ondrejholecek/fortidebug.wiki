@@ -52,3 +52,22 @@ Besides the standard command line parameters that most utilities share, followin
 
 ## Output file
 
+The output is always appended (ie. it is never automatically truncated). The format is "JSON Line", meaning that each command output is a separate JSON structure on its own line.
+
+The structure contains a hash array with following elements:
+- `command` Full command that was executed (including inline replacements and parameters).
+- `context` The context in which the command was executed, can be:
+   - `null` when executed in global context
+   - `""` (empty) when executed in management VDOM
+   - `"vdom name"` when executed in a specific VDOM
+- `output` Output of the command. If the command was a simple FortiOS command, this is the text output received on terminal. 
+   
+   If the internal parser was called, the output is a JSON structure containing the data as received from the parser. Parsers are used to run one or more commands on the background and calculate some parser-specific results (for example extract multiple similar parts of the command output and prepare some kind of summary).
+
+- `time` Time when the command was executed. 
+
+  This can either be time on the FortiGate device (default) or the local time on the computer running the script (see `--time-source` option shared by most of the utilities). The time format can also vary as specified by the shared option `--time-format` (by default it is human readable timestamp with the UTC offset).
+
+- `parameters` Hash array of the parameters at the time the command was executed. Be aware that only parameters with name starting with `>` character are saved (without the `>` character).
+  
+  The main reason for this element is to save some specific device state when the command was executed. For example when some command output depends on previously executed commands. The parameter usually has to be set manually in the XML script and its meaning is not standardised.
