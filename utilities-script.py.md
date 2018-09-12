@@ -87,7 +87,7 @@ todo
 # FAQ
 1. How do I know what commands will be executed on my device?
 
-   You can open the script file in your favourite XML editor (built-in XML viewer in Chrome or Firefox will do well). If you got the URL, you can download it first. The syntax is quite self-explanatory and you can refer to [XML script file format section](https://github.com/ondrejholecek/fortimonitor/wiki/utilities-script.py/xml-script-file-format) if you have any doubts.
+   You can open the script file in your favourite XML editor (built-in XML viewer in Chrome or Firefox will do well). If you got the URL, you can download it first. The syntax is quite self-explanatory and you can refer to [XML script file format section](https://github.com/ondrejholecek/fortimonitor/wiki/utilities-script.py#xml-script-file-format) if you have any doubts.
 
 2. How to read the compressed output file on Windows?
 
