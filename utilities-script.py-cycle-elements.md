@@ -85,6 +85,24 @@ or
 </parser>
 ```
 
+## &#60;subcycle&#62;
+
+The running cycle can call other cycles from the same XML file. When the other cycle finishes, the next command from the current cycle is executed.
+
+The `profile` and `parameters` attributes specified in the definition of the sub-cycle are ignored and the profile and parameters list from the current cycle are used.
+
+If `--cycle-time` option is used on command line, this time is measured for the whole main (1st) cycle. This means that the time spent in sub-cycle is counted into the time of the main cycle.
+
+### Mandatory attributes:
+
+- `name` Name of the cycle to call.
+
+### Example:
+
+```
+<subcycle name="anothercycle"/>
+```
+
 # Command to manipulate with parameters
 
 ## &#60;set&#62;
