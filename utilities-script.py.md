@@ -84,7 +84,7 @@ The structure contains a hash array with following elements:
 
 ## Generic structure 
 
-The top level element must be `<fortimonitor_scriptfile>` with mandatory `version` attribute. The current version is "1".
+The top level element must be `<fortimonitor_scriptfile>` with mandatory `version` attribute. In order to be able to execute the script, the FortiMonitor system must be of the same version or newer. The FortiMonitor version is saved in `VERSION.txt` file in its root directory and it is increased every time a new feature is implemented.
 
 ### Optional blocks
 
