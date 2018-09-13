@@ -149,6 +149,82 @@ The top level element must be `<fortimonitor_scriptfile>` with mandatory `versio
 
 Please see the dedicated wiki page for [[cycle command elements|utilities/script.py/cycle-elements]].
 
+# Example
+
+Following example uses the sample script, that runs `get sys stat`, `get sys perf stat`, `diagnose firewall packet distribution` and `diagnose snmp ip frags`.
+
+## Simple XML script
+
+```
+<fortimonitor_scriptfile version="1">
+	<cycles>
+
+		<cycle name="test" desc="Very simple testing cycle.">
+			<echo>This is a simple testing cycle.</echo>
+
+			<simple context="global"    >get system status                       </simple>
+			<simple context="global"    >get system performance status           </simple>
+			<simple context="mgmt_vdom" >diagnose firewall packet distribution   </simple>
+			<simple context="mgmt_vdom" >diagnose snmp ip frags                  </simple>
+		</cycle>
+
+	</cycles>
+</fortimonitor_scriptfile>
+```
+
+## Script execution
+
+### List available cycles
+
+```
+$ ./script.py --host 10.0.0.1 --script ../samples/simplest.xml --list
+test                 : Very simple testing cycle.
+```
+
+### Execute one cycle
+
+```
+$ ./script.py --host 10.109.16.179 --script ../samples/simplest.xml --cycle test
+[2018-09-13 20:03:14+02:00] (script) >>> This is a simple testing cycle.
+[2018-09-13 20:03:14+02:00] (script) <<< get system status
+[2018-09-13 20:03:14+02:00] (script) Version: FortiGate-1500D v5.6.0,build3404,180828 (GA)
+[2018-09-13 20:03:14+02:00] (script) Virus-DB: 62.00176(2018-09-13 07:28)
+[2018-09-13 20:03:14+02:00] (script) Extended DB: 1.00000(2012-10-17 15:46)
+[...]
+[2018-09-13 20:03:15+02:00] (script) <<< get system performance status
+[2018-09-13 20:03:15+02:00] (script) CPU states: 0% user 1% system 0% nice 99% idle 0% iowait 0% irq 0% softirq
+[2018-09-13 20:03:15+02:00] (script) CPU0 states: 0% user 1% system 0% nice 99% idle 0% iowait 0% irq 0% softirq
+[2018-09-13 20:03:15+02:00] (script) CPU1 states: 0% user 0% system 0% nice 100% idle 0% iowait 0% irq 0% softirq
+[...]
+[2018-09-13 20:03:16+02:00] (script) <<< diagnose firewall packet distribution
+[2018-09-13 20:03:16+02:00] (script) getting packet distribution statistics...
+[2018-09-13 20:03:16+02:00] (script) 0 bytes - 63 bytes: 7491100 packets
+[2018-09-13 20:03:16+02:00] (script) 64 bytes - 127 bytes: 1406786 packets
+[...]
+[2018-09-13 20:03:17+02:00] (script) <<< diagnose snmp ip frags
+[2018-09-13 20:03:17+02:00] (script) ReasmTimeout = 0
+[2018-09-13 20:03:17+02:00] (script) ReasmReqds   = 0
+[...]
+[2018-09-13 20:03:44+02:00] (script) >>> This is a simple testing cycle.
+[2018-09-13 20:03:44+02:00] (script) <<< get system status
+[2018-09-13 20:03:44+02:00] (script) Version: FortiGate-1500D v5.6.0,build3404,180828 (GA)
+[2018-09-13 20:03:44+02:00] (script) Virus-DB: 62.00176(2018-09-13 07:28)
+[...]
+[2018-09-13 20:03:45+02:00] (script) <<< get system performance status
+[2018-09-13 20:03:45+02:00] (script) CPU states: 0% user 1% system 0% nice 99% idle 0% iowait 0% irq 0% softirq
+[2018-09-13 20:03:45+02:00] (script) CPU0 states: 0% user 3% system 0% nice 97% idle 0% iowait 0% irq 0% softirq
+[...]
+[2018-09-13 20:03:46+02:00] (script) <<< diagnose firewall packet distribution
+[2018-09-13 20:03:46+02:00] (script) getting packet distribution statistics...
+[2018-09-13 20:03:46+02:00] (script) 0 bytes - 63 bytes: 7491360 packets
+[2018-09-13 20:03:46+02:00] (script) 64 bytes - 127 bytes: 1406872 packets
+[...]
+[2018-09-13 20:03:47+02:00] (script) <<< diagnose snmp ip frags
+[2018-09-13 20:03:47+02:00] (script) ReasmTimeout = 0
+[2018-09-13 20:03:47+02:00] (script) ReasmReqds   = 0
+[...]
+```
+
 # FAQ
 1. How do I know what commands will be executed on my device?
 
