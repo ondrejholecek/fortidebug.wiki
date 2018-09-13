@@ -98,6 +98,10 @@ Sets the parameter to specific value provided as the element text.
 ```
 <set name="npu_id">1</set>
 ```
+or - to set the parameter that will also be saved in the output file (note the `>` character as the first character in the parameter name):
+```
+<set name=">wad:process">informer:${pid}:${ctx}</set>
+```
 
 ## &#60;unset&#62;
 
@@ -134,3 +138,101 @@ Merges multiple independent parameters into a single list parameter. If the orig
    <param name="wad_contexts_informers"/>
 </merge>
 ```
+
+# Commands for conditions and cycles
+
+## &#60;version&#62;
+
+Executes different commands depending on the FortiOS version running on the device.
+
+### Optional child elements:
+- `<if>` The content will be only executed if the FortiOS version matches the version specified by its attributes:
+   - `major` Major version (for version 5.6.4 this would be "5")
+   - `minor` Minor version (for version 5.6.4 this would be "6")
+   - `patch` Patch version (for version 5.6.4 this would be "4")
+   - `build` Build number (for version 5.6.4 this would be "1575")
+
+   All the attributes are optional and if the attribute is missing, any version is matched.
+
+   The attributes value can be in following formats:
+   - `5` Single number matches only single version
+   - `5-` Version 5 or higher
+   - `-5` Version 5 or lower
+   - `3-5` Version can be 3 or 4 or 5
+   - `(empty)` Any version
+   - `-` Any version
+
+- `<else>` If none of the previous `<if>` elements matched, this is executed. This should be the last child element.
+
+### Example:
+
+```
+<version>
+   <if major="5" minor="4" patch="1">
+      <echo>Matching version 5.4.1</echo>
+   </if>
+
+   <if major="5" minor="4-6">
+      <echo>Matching any patch on version 5.4 or 5.6 (or 5.5 if existed)</echo>
+   </if>
+
+   <else>
+      <echo>Not matching anything, running generic commands</echo>
+   </else>
+</version>
+```
+
+## &#60;foreach&#62;
+
+Cycles through each string (or integer represented as string) in the parameter that contains a list of strings. If the parameter contains a list of lists, then all the strings in the inner list are used each cycle.
+
+### Mandatory attributes:
+- `list` Name of the parameter that contains a "list of strings" or "list of lists (of strings)".
+- `name` Name of the temporary parameters (valid only within this `<foreach>` element) to hold the variables extracted from the original parameter for every iteration of the cycle.
+
+   If the original parameter is a "list of string", the only a single name is needed. However, if the original parameter is a "list of lists", there should be as many parameter names as is the size of the inner list, separated by space.
+
+### Example:
+
+Parameter "cp8_ids" is a list of simple strings (internally integer in this case, but it does not matter):
+
+```
+<foreach list="cp8_ids" name="cp_id">
+   <simple context="global"    >diagnose cp cp8 register ${cp_id}  </simple>
+   <simple context="global"    >diagnose cp cp8 stats ${cp_id}     </simple>
+</foreach>
+```
+or when parameter "wad_contexts_dispatchers" is a list of list (each inner list is composed of (context_id, process_id) ):
+```
+<foreach list="wad_contexts_dispatchers" name="ctx pid">
+   <set name=">wad:process">informer:${pid}:${ctx}</set>
+
+   <simple context="global"       >diagnose test app wad ${ctx}         </simple>
+   <simple context="global"       >diagnose test app wad 10             </simple>
+   <simple context="global"       >diagnose test app wad 11             </simple>
+   <simple context="global"       >diagnose test app wad 12             </simple>
+</foreach>
+```
+
+# Commands for information and debugging
+
+## &#60;echo&#62;
+
+Prints the text value of this element to the standard output. The output is prepended with '>>> '. This is not saved into the output file.
+
+### Example:
+
+```
+<echo>The current value of the parameter "test" is ${test}.</echo>
+```
+
+## &#60;dump_params&#62;
+
+Prints the current parameter list with all the parameters and their values on the standard output. This is not saved into the output file.
+
+### Example:
+
+```
+<dump_params/>
+```
+
