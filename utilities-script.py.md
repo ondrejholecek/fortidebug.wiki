@@ -82,7 +82,26 @@ The structure contains a hash array with following elements:
 
 # XML script file format
 
-todo
+## Generic structure 
+
+The top level element must be `<fortimonitor_scriptfile>` with mandatory `version` attribute. The current version is "1".
+
+Optional children elements:
+- `<profiles>` Specifies a list of profiles that can be either associated with each cycle in its definition, or overridden by the command line option. Profiles control the operational parameters of the cycle.
+  
+   There is the built-in "default" profile that is used in case the cycle specifies no profile name or the profile it specified does not exist.
+
+   Following are the options currently configurable:
+   - `<intercommand_sleep>` Delay in seconds (can be decimal number) between subsequent commands. This is implemented to prevent overloading the FortiGate with too much commands. The default value is 0.5 seconds.
+
+   Example of custom profile called "myprofile" with reduced delay:
+```
+   <profiles>
+      <profile name="mmyprofile">
+         <intercommand_sleep>0.1</intercommand_sleep>
+      </profile>
+   </profiles>
+```
 
 # FAQ
 1. How do I know what commands will be executed on my device?
