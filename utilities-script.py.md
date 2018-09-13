@@ -86,7 +86,8 @@ The structure contains a hash array with following elements:
 
 The top level element must be `<fortimonitor_scriptfile>` with mandatory `version` attribute. The current version is "1".
 
-Optional children elements:
+### Optional children elements
+
 - `<profiles>` Specifies a list of profiles that can be either associated with each cycle in its definition, or overridden by the command line option. Profiles control the operational parameters of the cycle.
   
    There is the built-in "default" profile that is used in case the cycle specifies no profile name or the profile it specified does not exist.
@@ -95,13 +96,28 @@ Optional children elements:
    - `<intercommand_sleep>` Delay in seconds (can be decimal number) between subsequent commands. This is implemented to prevent overloading the FortiGate with too much commands. The default value is 0.5 seconds.
 
    Example of custom profile called "myprofile" with reduced delay:
-```
+   ```
    <profiles>
       <profile name="mmyprofile">
          <intercommand_sleep>0.1</intercommand_sleep>
       </profile>
    </profiles>
-```
+   ```
+
+- `<plists>` Parameter list name can be specified by each cycle. This is a space where the runtime parameters are stored during the cycle lifetime, but there can be also some parameters prepared before the cycle is started. This can be done either by defining it inside this parameter list element or by command line option. Command line option overwrites the parameters specified in the XML file.
+
+   This can be used for example when writing XML scripts to troubleshoot one network interface but the interface name is unknown in advance. In that case, the parameter such as "iface" can be defined and used in the cycle instead of the real interface name (as "${iface}"). The person running the script then uses the `--param` command line option to select the right interface name.
+
+   Example with "iface" parameter and default value "port3":
+   ```
+   <plists>
+      <parameters name="main">
+         <param name="iface" value="port3"/>
+      </parameters>
+   </plists>
+   ```
+   
+   And to overwrite it on command line use `--param s:iface:port5` option.
 
 # FAQ
 1. How do I know what commands will be executed on my device?
