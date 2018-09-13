@@ -86,7 +86,7 @@ The structure contains a hash array with following elements:
 
 The top level element must be `<fortimonitor_scriptfile>` with mandatory `version` attribute. The current version is "1".
 
-### Optional children elements
+### Optional blocks
 
 - `<profiles>` Specifies a list of profiles that can be either associated with each cycle in its definition, or overridden by the command line option. Profiles control the operational parameters of the cycle.
   
@@ -118,6 +118,26 @@ The top level element must be `<fortimonitor_scriptfile>` with mandatory `versio
    ```
    
    And to overwrite it on command line use `--param s:iface:port5` option.
+
+### Mandatory blocks
+
+- `<cycles>` Contains definitions of the commands to be executed on the device (aka "cycle"). 
+
+   Each cycle is specified in its own `<cycle>` child element with at least the "name" attribute. Following attributes are recognized:
+   - `name` Name of the cycle. Mandatory. Used on command line to start the right cycle.
+   - `desc` Description of the cycle. Is is printed when user runs the utility with `--list` option.
+   - `profile` Profile name to apply when running the cycle. Can be overridden on command line with `--profile` option. If not specified, built-in "default" is used.
+   - `parameters` Parameter list name to apply when running the cycle. If not specified, empty list is created.
+
+   Child elements of the `<cycle>` element control the flow of the script and the commands to be executed.
+
+   Example of a cycle called "mycycle" with profile and parameter list, running just one simple command:
+   ```
+   <cycles>
+      <cycle name="mycycle" desc="Documentation example cycle" profile="main" parameters="main">
+         <simple> get system performance status </simple>
+      </cycle>
+   </cycles>
 
 # FAQ
 1. How do I know what commands will be executed on my device?
