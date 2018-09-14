@@ -109,6 +109,12 @@ If `--cycle-time` option is used on command line, this time is measured for the 
 
 Sets the parameter to specific value provided as the element text.
 
+Normally the parameters are not saved in the output file. But if the parameter name starts with `>` it will be saved (without the initial `>`). 
+
+Please be aware that some of such parameters can have special meaning:
+- `stdout` If set to 0, the command result will not be displayed on standard output.
+- `automatic` Reserved parameter, do not use.
+
 ### Mandatory attributes:
 - `name` of the parameter to set.
 
