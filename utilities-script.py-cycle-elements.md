@@ -113,7 +113,6 @@ Normally the parameters are not saved in the output file. But if the parameter n
 
 Please be aware that some of such parameters can have special meaning:
 - `stdout` If set to 0, the command result will not be displayed on standard output.
-- `automatic` Reserved parameter, do not use.
 
 ### Mandatory attributes:
 - `name` of the parameter to set.
