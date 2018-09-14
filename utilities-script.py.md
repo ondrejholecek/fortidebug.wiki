@@ -53,6 +53,19 @@ Besides the standard command line parameters that most utilities share, followin
 
 * `--quiet` By default (without using this option) the output of each command is written to the standard program output. This is mainly to see the progress of the script and it is not meant for saving the output (see `--output` option). If `--quiet` is specified, output of the commands will not be shown and only debug and error messages will be printed on the console.
 
+# Security
+
+Security is extremely important when dealing with this utility, because there is no restriction of what the commands in XML script file can do.
+
+For the XML script files on your local disk it is up to you to verify their contents or trust the source you got the file from.
+
+However, for the XML files referenced by the URL, this might not be safe enough. Hence by default all the URL files must be digitally signed and the signature must match the public key specified by `--public-key` command line option. If there is a problem with the signature, the file is refused.
+
+There is one public key distributed with this project (in `pubkeys/default.pem`) and it is used automatically if no `--public-key` option is used. All the URL XML scripts officially distributed by this project are signed with the corresponding private key and you will have no problems running them.
+
+If you really don't care about the security of your FortiGate and you are prepared to deal with consequences, there is an option `--ignore-signature` that will disable this check. Consider yourself warned!
+
+To learn more about how the signature is created and verified, check the [[sign.py wiki page|auxiliary/sign.py]].
 
 # Output file
 
