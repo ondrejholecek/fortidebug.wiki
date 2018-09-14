@@ -94,6 +94,7 @@ In the `output` field, the structure is saved with following entries:
    - `time_format` Value of `--time-format` option used when the script was started.
    - `filename` Script file or URL specified on the command line.
    - `real_filename` Script final URL after all redirections.
+   - `version` FortiMonitor application version used to collect this output.
 - `info` Information about the FortiGate, besides some operational fields, following are saved: 
    - `hostname` Hostname as configured on the device.
    - `vdoms_enabled` True if user VDOMs are enabled on the device.
