@@ -58,6 +58,8 @@ Besides the standard command line parameters that most utilities share, followin
 
 The output is always appended (ie. it is never automatically truncated). The format is "JSON Lines", meaning that each command output is a separate JSON structure on its own line.
 
+## Line for each command executed
+
 The structure contains a hash array with following elements:
 - `command` Full command that was executed (including inline replacements and parameters).
 - `context` The context in which the command was executed, can be:
@@ -72,15 +74,42 @@ The structure contains a hash array with following elements:
 
   This can either be time on the FortiGate device (default) or the local time on the computer running the script (see `--time-source` option shared by most of the utilities). The time format can also vary as specified by the shared option `--time-format` (by default it is human readable timestamp with the UTC offset).
 
+- `parameters` Hash array of the parameters at the time the command was executed. Be aware that only parameters with name starting with `>` character are saved (without the `>` character).
+
+- `connected_on` Unix timestamp on the local computer when the connection to the FortiGate was established.
+- `nonce` Random number generated when the connection to the FortiGate is established.
+  
+  The main reason for this element is to save some specific device state when the command was executed. For example when some command output depends on previously executed commands. The parameter usually has to be set manually in the XML script and its meaning is not standardised.
+
+## First line after successful connection
+
+After each successful connection to the FortiGate, couple of commands are executed to retrieve information about the current state (`get system status`, `get system performance status`, and uptime). This is not printed to standard output.
+
+Special record in the same format of standard record is created to the output file. The command is shown as `:internal` and parameter `automatic` is `true`.
+ 
+In the `output` field, the structure is saved with following entries:
+- `internal_commands` The array of the outputs from commands mentioned above (in the format of standard entry described above).
 - `flags` Used to describe operation parameters of the script. Currently following flags are saved:
    - `time_source` Value of `--time-source` option used when the script was started.
    - `time_format` Value of `--time-format` option used when the script was started.
    - `filename` Script file or URL specified on the command line.
    - `real_filename` Script final URL after all redirections.
+- `info` Information about the FortiGate, besides some operational fields, following are saved: 
+   - `hostname` Hostname as configured on the device.
+   - `vdoms_enabled` True if user VDOMs are enabled on the device.
+   - `mgmt_vdom` Name of the management VDOM.
+   - `device` Full human readable FortiGate model name.
+   - `serial` Serial number of the device.
+   - `connected_on` Unix timestamp when the SSH session was established.
+   - `nonce` Random number generated when the SSH sessions is established.
+   - `version` Hash containing following elements:
+      - `major` FortiOS major version
+      - `minor` FortiOS minor version
+      - `patch` FortiOS patch number
+      - `build` FortiOS build number
+      - `compilation` FortiOS compilation number
 
-- `parameters` Hash array of the parameters at the time the command was executed. Be aware that only parameters with name starting with `>` character are saved (without the `>` character).
-  
-  The main reason for this element is to save some specific device state when the command was executed. For example when some command output depends on previously executed commands. The parameter usually has to be set manually in the XML script and its meaning is not standardised.
+The same `nonce` and `connected_on` fields are saved in every structure of the standard command output and can be used to match with this special information structure.
 
 # XML script file format
 
