@@ -4,6 +4,8 @@ This utility executes custom commands as defined in provided XML file.
 
 The XML file can contain simple or more complex commands, it can conditionally execute some parts based on remote FortiOS version, run internal parses and use their results, save and operated based on user define parameters, etc.
 
+This utility also has a simple GUI interface called `scriptgui.py` and located in `auxi` folder.
+
 # Usage
 
 Besides the standard command line parameters that most utilities share, following local commands are recognized:
