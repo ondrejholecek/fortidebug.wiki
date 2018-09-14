@@ -76,10 +76,18 @@ The structure contains a hash array with following elements:
 
 - `parameters` Hash array of the parameters at the time the command was executed. Be aware that only parameters with name starting with `>` character are saved (without the `>` character).
 
-- `connected_on` Unix timestamp on the local computer when the connection to the FortiGate was established.
-- `nonce` Random number generated when the connection to the FortiGate is established.
-  
   The main reason for this element is to save some specific device state when the command was executed. For example when some command output depends on previously executed commands. The parameter usually has to be set manually in the XML script and its meaning is not standardised.
+
+- `connected_on` Unix timestamp on the local computer when the connection to the FortiGate was established.
+
+- `nonce` Random number generated when the connection to the FortiGate is established.
+
+- `info` Hash array containing the information about the type of the element that was used to execute the command. It has at least `type` entry, and depending on its value, other entries might be present:
+   - `simple` Element  &#60;simple&#62; was used. No other entries in the hash are saved.  
+   - `continuous` Element &#60;continuous&#62; was used. There should be also `continuous_index` starting at 0 and increasing with each continuous output of the same command.
+   - `parser` Element &#60;parser&#62; was used. There should also be `parser_name` and `parser_input` to show what were the input parameters for the parser.
+   - `automatic` The command was run internally by the system to retrieve some necessary information.
+
 
 ## First line after successful connection
 
