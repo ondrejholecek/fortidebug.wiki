@@ -85,7 +85,7 @@ The structure contains a hash array with following elements:
 
 After each successful connection to the FortiGate, couple of commands are executed to retrieve information about the current state (`get system status`, `get system performance status`, and uptime). This is not printed to standard output.
 
-Special record in the same format of standard record is created to the output file. The command is shown as `:internal` and parameter `automatic` is `true`.
+Special record in the same format of standard record is created to the output file. The command field is `null` and parameter `automatic` is `true`.
  
 In the `output` field, the structure is saved with following entries:
 - `internal_commands` The array of the outputs from commands mentioned above (in the format of standard entry described above).
