@@ -65,7 +65,7 @@ There is one public key distributed with this project (in `pubkeys/default.pem`)
 
 If you really don't care about the security of your FortiGate and you are prepared to deal with consequences, there is an option `--ignore-signature` that will disable this check. Consider yourself warned!
 
-To learn more about how the signature is created and verified, check the [[sign.py wiki page|auxiliary/sign.py]].
+To learn more about how the signature is verified and how to sign your own XML script files, check the [[sign.py wiki page|auxiliary/sign.py]].
 
 # Output file
 
