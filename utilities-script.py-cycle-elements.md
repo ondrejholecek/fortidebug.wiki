@@ -45,7 +45,7 @@ or
 
 Calls one of the internal parsers. The parser usually runs one or more commands and extract and combine the interesting parts. The results are returned as a parser-dependent JSON structure. 
 
-*Please note that to correctly configure parsers inputs and outputs, one needs to understand the FortiMonitor source code. Therefore such parameters are not explained in depth here and I would suggest to check the sample XML files and the source code to understand it completely.*
+*Please note that to correctly configure parsers inputs and outputs, one needs to understand the FortiDebug source code. Therefore such parameters are not explained in depth here and I would suggest to check the sample XML files and the source code to understand it completely.*
 
 ### Mandatory attributes:
 - `name` Name of the parser in the source code.

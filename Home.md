@@ -1,6 +1,6 @@
-Welcome to the FortiMonitor wiki!
+Welcome to the FortiDebug wiki!
 
-First please read the [project introduction page](https://www.fortimonitor.com).
+First please read the [project introduction page](https://www.fortidebug.com).
 
 For further information you can check following wiki pages:
 - [[Installation]] - How to make this working on different operating systems.

@@ -23,7 +23,7 @@ Besides the standard command line parameters that most utilities share, followin
    Example of a local file can be "/home/user/myscript.xml" for Linux-based systems or "c:\users\user\desktop\myscript.xml" when running on Windows. 
 
    For URLs, at least HTTP and HTTPs protocols are supported (HTTPs is strongly recommended due to sensitive nature of the script - the commands are not restricted anyhow). There are some URL that are usable by anybody:
-   * [[https://scripts.fortimonitor.com/global/latest.xml]] - Contains general troubleshooting commands for many different subsystems on FortiOS. It automatically redirects to the latest version.
+   * [[https://scripts.fortidebug.com/global/latest.xml]] - Contains general troubleshooting commands for many different subsystems on FortiOS. It automatically redirects to the latest version.
 
 ## Not-so-optional parameters:
 
@@ -115,7 +115,7 @@ In the `output` field, the structure is saved with following entries:
    - `time_format` Value of `--time-format` option used when the script was started.
    - `filename` Script file or URL specified on the command line.
    - `real_filename` Script final URL after all redirections.
-   - `version` FortiMonitor application version used to collect this output.
+   - `version` FortiDebug application version used to collect this output.
 - `info` Information about the FortiGate, besides some operational fields, following are saved: 
    - `hostname` Hostname as configured on the device.
    - `vdoms_enabled` True if user VDOMs are enabled on the device.
@@ -137,7 +137,7 @@ The same `nonce` and `connected_on` fields are saved in every structure of the s
 
 ## Generic structure 
 
-The top level element must be `<fortimonitor_scriptfile>` with mandatory `version` attribute. In order to be able to execute the script, the FortiMonitor system must be of the same version or newer. The FortiMonitor version is saved in `VERSION.txt` file in its root directory and it is increased every time a new feature is implemented.
+The top level element must be `<fortidebug_scriptfile>` with mandatory `version` attribute. In order to be able to execute the script, the FortiDebug system must be of the same version or newer. The FortiDebug version is saved in `VERSION.txt` file in its root directory and it is increased every time a new feature is implemented.
 
 ### Optional blocks
 
@@ -209,7 +209,7 @@ Following example uses the sample script, that runs `get sys stat`, `get sys per
 ## Simple XML script
 
 ```
-<fortimonitor_scriptfile version="1">
+<fortidebug_scriptfile version="1">
    <cycles>
       <cycle name="test" desc="Very simple testing cycle.">
          <echo>This is a simple testing cycle.</echo>
@@ -220,7 +220,7 @@ Following example uses the sample script, that runs `get sys stat`, `get sys per
          <simple context="mgmt_vdom">diagnose snmp ip frags               </simple>
       </cycle>
    </cycles>
-</fortimonitor_scriptfile>
+</fortidebug_scriptfile>
 ```
 
 ## Script execution
@@ -279,7 +279,7 @@ $ ./script.py --host 10.109.16.179 --script ../samples/simplest.xml --cycle test
 # FAQ
 1. How do I know what commands will be executed on my device?
 
-   You can open the script file in your favourite XML editor (built-in XML viewer in Chrome or Firefox will do well). If you got the URL, you can download it first. The syntax is quite self-explanatory and you can refer to [XML script file format section](https://github.com/ondrejholecek/fortimonitor/wiki/utilities-script.py#xml-script-file-format) if you have any doubts.
+   You can open the script file in your favourite XML editor (built-in XML viewer in Chrome or Firefox will do well). If you got the URL, you can download it first. The syntax is quite self-explanatory and you can refer to [XML script file format section](https://github.com/ondrejholecek/fortidebug/wiki/utilities-script.py#xml-script-file-format) if you have any doubts.
 
 2. How to read the compressed output file on Windows?
 

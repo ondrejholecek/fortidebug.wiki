@@ -4,14 +4,14 @@ This is the best way to make it working if you don't want to spend too much time
 
 ## Windows 
 
-1. Download [the latest compressed version of FortiMonitor project](https://github.com/ondrejholecek/fortimonitor/archive/master.zip)
+1. Download [the latest compressed version of FortiDebug project](https://github.com/ondrejholecek/fortidebug/archive/master.zip)
 2. Extract it to its final location.
 3. Navigate to "init" sub-directory and double-click on "setup.bat".
    - This will install Python with libraries, and create icons on your desktop.
 
 ## Linux
 
-1. Download [the latest compressed version of FortiMonitor project](https://github.com/ondrejholecek/fortimonitor/archive/master.zip)
+1. Download [the latest compressed version of FortiDebug project](https://github.com/ondrejholecek/fortidebug/archive/master.zip)
 2. Extract it to its final location.
 3. Use package manager to install Python 2.7 (which most probably is already installed) and the necessary libraries:
 
@@ -22,7 +22,7 @@ This is the best way to make it working if you don't want to spend too much time
 
 ## MacOS
 
-1. Download [the latest compressed version of FortiMonitor project](https://github.com/ondrejholecek/fortimonitor/archive/master.zip)
+1. Download [the latest compressed version of FortiDebug project](https://github.com/ondrejholecek/fortidebug/archive/master.zip)
 2. Extract it to its final location.
 3. Use [Homebrew](https://brew.sh/) to install Python.
 4. Then use Pip to install Paramiko and Requests:
