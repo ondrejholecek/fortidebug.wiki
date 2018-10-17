@@ -25,3 +25,4 @@
 # Automatic monitoring
 
 * [[script.py|utilities/script.py]] : Use XML files to specify the commands to automatically run in cycles.
+* [[debug_output.py|utilities/debug_output.py]] : Long term debug outputs collection that avoids admin session timeout.
