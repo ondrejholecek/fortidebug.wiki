@@ -7,6 +7,7 @@ This is the best way to make it working if you don't want to spend too much time
 1. Download [the latest compressed version of FortiDebug project](https://github.com/ondrejholecek/fortidebug/archive/master.zip)
 2. Extract it to its final location.
 3. Navigate to "init" sub-directory and double-click on "setup.bat".
+   - Depending on your settings you may need to run this "As Administrator" (to install Python to C:\Python2.7).
    - This will install Python with libraries, and create icons on your desktop.
 
 ## Linux
