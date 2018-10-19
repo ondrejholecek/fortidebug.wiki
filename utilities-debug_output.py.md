@@ -4,7 +4,7 @@ This utility is used to enable some debug outputs (usually with 'diagnose debug 
 
 The program automatically takes care of the SSH session timeout - by default it sends a space and backspace characters every 30 seconds. The string can be changed with `--keepalive-string` option and the timeout with `--keepalive-time` option. By default the program automatically removes the string from displayed outputs, but in case you use some general purpose string (such as '\n') you may want to disable this feature with `--no-remove-string` option.
 
-By default the output is printed on standard output (if `--no-stdout` is not used). Additionally the same output can be appended to a file specified with `--outfile` parameter.
+By default the output is printed on standard output (if `--no-stdout` is not used). Additionally the same output can be appended to a file specified with `--outfile` parameter. If you want to overwrite the output file instead of appending at the end, use `!` as the first character.
 
 ## Automatic commands
 
