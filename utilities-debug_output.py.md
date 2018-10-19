@@ -34,13 +34,15 @@ Also the context can be specified for each command individually with `<...>` com
 Simple IKE debug with output also written to `output.txt` file in the local directory:
 
 ```
-$ ./debug_output.py --host 10.0.0.1 --command 'diag deb app ike -1' --outfile output.txt
+$ ./debug_output.py --host 10.0.0.1 --command 'diag deb app ike -1' --command 'diag debug app zebos-launcher -1' --outfile output.txt
 [2018-10-19 10:15:14+02:00] (diagnose_debug_reset)
 [2018-10-19 10:15:14+02:00] (diagnose_debug_duration_0) Current duration is set to unlimited.
 [2018-10-19 10:15:14+02:00] (diagnose_debug_duration_0)
 [2018-10-19 10:15:14+02:00] (diagnose_debug_console_timestamp_enable)
 [2018-10-19 10:15:14+02:00] (diag_deb_app_ike_-1) Debug messages will be on for unlimited time.
 [2018-10-19 10:15:14+02:00] (diag_deb_app_ike_-1)
+[2018-10-19 10:15:14+02:00] (diag_debug_app_zebos-launcher_-1) Debug messages will be on for unlimited time.
+[2018-10-19 10:15:14+02:00] (diag_debug_app_zebos-launcher_-1)
 [2018-10-19 10:15:14+02:00] (diagnose_debug_enable)
 2018-10-19 10:17:10.769018 ike 0:Priv_pxxxx: link is idle 54 2.2.2.2->1.1.1.1:0 dpd=2 seqno=10b5
 2018-10-19 10:17:10.769047 ike 0:Priv_pxxxx:7893: send IKEv1 DPD probe, seqno 4277
