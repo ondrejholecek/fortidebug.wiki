@@ -6,13 +6,19 @@ The program automatically takes care of the SSH session timeout - by default it 
 
 By default the output is printed on standard output (if `--no-stdout` is not used). Additionally the same output can be appended to a file specified with `--outfile` parameter.
 
-## Timestamps
+## Automatic commands
 
-As the output from terminal is not prefixed with timestamp, you most probably want to add `diag debug console timestamp enable` as one of the commands.
+Normally you don't need to bother with enabling debugging, timestamps, etc. The application automatically runs following commands before the commands entered by user:
 
-## Duration
+- `diagnose debug reset`
+- `diagnose debug duration 0`
+- `diagnose debug console timestamp enable`
 
-The SSH session will never timeout, but in the latest versions of FortiOS the debugging output from each application is limited to 30 minutes by default. To disable this feature, you most probably want to add `diag debug duration 0` as one of the commands.
+And following commands after the commands entered by user:
+
+- `diagnose debug enable`
+
+In some cases (like debugging in multiple instances) you might want to disable this automatisation. In that case the command line parameters `--no-auto-commands` can be used. In that case you need to enter all commands manually and in the right order. 
 
 ## Context
 
@@ -28,26 +34,23 @@ Also the context can be specified for each command individually with `<...>` com
 Simple IKE debug with output also written to `output.txt` file in the local directory:
 
 ```
-$ ./debug_output.py  --host 10.0.0.1 --mgmt-vdom --command "diag debug reset" --command "diag debug console timestamp enable" --command "diag debug duration 0"  --command "diag debug app ike -1" --command "diag debug app zebos-launcher -1" --command "diag debug enable" --outfile output.txt
-[2018-10-17 22:19:46+03:59] (diag_debug_reset)
-[2018-10-17 22:19:46+03:59] (diag_debug_console_timestamp_enable)
-[2018-10-17 22:19:46+03:59] (diag_debug_duration_0) Current duration is set to unlimited.
-[2018-10-17 22:19:46+03:59] (diag_debug_duration_0)
-[2018-10-17 22:19:46+03:59] (diag_debug_app_ike_-1) Debug messages will be on for unlimited time.
-[2018-10-17 22:19:46+03:59] (diag_debug_app_ike_-1)
-[2018-10-17 22:19:46+03:59] (diag_debug_app_zebos-launcher_-1) Debug messages will be on for unlimited time.
-[2018-10-17 22:19:46+03:59] (diag_debug_app_zebos-launcher_-1)
-[2018-10-17 22:19:46+03:59] (diag_debug_enable)
-2018-10-17 22:19:51.912229 ike 3:outside_map_90:213344: could not send IKE Packet(P1_RETRANSMIT):1.1.1.1:500->2.2.2.2:500, len=404: error 101:Network is unreachable
-2018-10-17 22:19:53.912199 ike 3:U-Tunnel:outside_map_3: IPsec SA connect 18 1.1.1.1->2.2.2.2:0
-2018-10-17 22:19:53.912215 ike 3:U-Tunnel:outside_map_3: using existing connection
-2018-10-17 22:19:53.912223 ike 3:U-Tunnel:outside_map_3: config found
-2018-10-17 22:19:53.912230 ike 3:U-Tunnel: request is on the queue
-2018-10-17 22:19:53.912242 ike 3:U-Tunnel:outside_map_3_1: IPsec SA connect 18 1.1.1.1->2.2.2.2:0
-2018-10-17 22:19:53.912250 ike 3:U-Tunnel:outside_map_3_1: using existing connection
-2018-10-17 22:19:53.912256 ike 3:U-Tunnel:outside_map_3_1: config found
-2018-10-17 22:19:53.912262 ike 3:U-Tunnel: request is on the queue
-2018-10-17 22:19:53.912273 ike 3:U-Tunnel:outside_map_3_2: IPsec SA connect 18 1.1.1.1->2.2.2.2:0
-2018-10-17 22:19:53.912281 ike 3:U-Tunnel:outside_map_3_2: using existing connection
+$ ./debug_output.py --host 10.0.0.1 --command 'diag deb app ike -1' --outfile output.txt
+[2018-10-19 10:15:14+02:00] (diagnose_debug_reset)
+[2018-10-19 10:15:14+02:00] (diagnose_debug_duration_0) Current duration is set to unlimited.
+[2018-10-19 10:15:14+02:00] (diagnose_debug_duration_0)
+[2018-10-19 10:15:14+02:00] (diagnose_debug_console_timestamp_enable)
+[2018-10-19 10:15:14+02:00] (diag_deb_app_ike_-1) Debug messages will be on for unlimited time.
+[2018-10-19 10:15:14+02:00] (diag_deb_app_ike_-1)
+[2018-10-19 10:15:14+02:00] (diagnose_debug_enable)
+2018-10-19 10:17:10.769018 ike 0:Priv_pxxxx: link is idle 54 2.2.2.2->1.1.1.1:0 dpd=2 seqno=10b5
+2018-10-19 10:17:10.769047 ike 0:Priv_pxxxx:7893: send IKEv1 DPD probe, seqno 4277
+2018-10-19 10:17:10.769126 ike 0:Priv_pxxxx:7893: enc D606FAF9600029C07E39318AE000010B5[...]
+2018-10-19 10:17:10.769142 ike 0:Priv_pxxxx:7893: out D606FAF96F7E740EED1A66D54DA16A368[...]
+2018-10-19 10:17:10.769169 ike 0:Priv_pxxxx:7893: sent IKE msg (R-U-THERE): 2.2.2.2:500->1.1.1.1:500, len=108, id=xxxxxxxxxxxxxxxx/xxxxxxxxxxxxxxxx:3316b6cd
+2018-10-19 10:17:10.778309 ike 0: comes 1.1.1.1:500->2.2.2.2:500,ifindex=54....
+2018-10-19 10:17:10.778321 ike 0: IKEv1 exchange=Informational id=xxxxxxxxxxxxxxxx/xxxxxxxxxxxxxxxx:ad56b3df len=108
+2018-10-19 10:17:10.778327 ike 0: in D606FAF96F7E739B10D09C07E39318AE081005[...]
+2018-10-19 10:17:10.778342 ike 0:Priv_pxxxx:7893: dec D606FAF96F7E739B10D09C07E39318AE0810[...]
+2018-10-19 10:17:10.778357 ike 0:Priv_pxxxx:7893: notify msg received: R-U-THERE-ACK
 [...]
 ```
