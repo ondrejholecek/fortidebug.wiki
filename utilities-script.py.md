@@ -286,3 +286,7 @@ $ ./script.py --host 10.109.16.179 --script ../samples/simplest.xml --cycle test
 2. How to read the compressed output file on Windows?
 
    The output file is [bzip2](https://en.wikipedia.org/wiki/Bzip2) compressed text file with [JSON Lines](http://jsonlines.org/) structure. You can install any utility that supports this format to decompress it and then open in a text editor. The one that was tested is [[https://www.7-zip.org/]].
+
+3. How do I use the internal plotter tool to generate graphs from collected data?
+
+   Until the plotter can recognise this new format, use [[script_to_plain.py|auxi/script_to_plain.py]] to generate an SSH session-like text output that the plotter can work with.
