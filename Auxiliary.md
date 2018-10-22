@@ -9,4 +9,4 @@
 
 # Crypto 
 
-* [[sign.py|auxi/sign.py]] : Generate (and verify) RSA signatures for files. Mainly useful [[script.py|utilities/script.py]] URL scripts.
+* [[sign.py|auxi/sign.py]] : Generate (and verify) RSA signatures for files. Mainly useful for [[script.py|utilities/script.py]] custom URL scripts.
