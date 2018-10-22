@@ -6,6 +6,8 @@ The XML file can contain simple or more complex commands, it can conditionally e
 
 This utility also has a simple GUI interface called `scriptgui.py` and located in `auxi` folder.
 
+The output file can be either analysed programatically or it can be converted to easily readable SSH session-like output with [[script_to_plain.py|auxi/script_to_plain.py]] auxiliary program. When passing the outputs to support, always use the original compressed file.
+
 # Usage
 
 Besides the standard command line parameters that most utilities share, following local commands are recognized:
