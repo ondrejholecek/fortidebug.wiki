@@ -1,6 +1,6 @@
 # Conversions
 
-* [[convert_time.py|auxi/convert_type.py]] : Convert time stamps between different formats.
+* [[convert_time.py|auxi/convert_time.py]] : Convert time stamps between different formats.
 * [[script_to_plain.py|auxi/script_to_plain.py]] : Convert [[script.py|utilities/script.py]] JSON output to plain session output.
 
 # GUI
