@@ -34,7 +34,7 @@ First two lines show system wide CPU utilization (where the maximal percentage i
 [2019-03-02 19:58:54+01:00] (inttop) Overall CPU utilization: 0.0 % iowait, 0.0 % irq, 142.0 % softirq
 ```
 
-Next line displays the applied filters. In `CPU` field it shows how the handler runs are(n't) summarized across the CPUs (see `Per CPU(-core) interrupts vs. summarized` section for more information). It `TYPE` field it shows `soft` if softirqs are displayed, `hard` is hardware interrupts are displayed, or both. If `TOP` field is present is shows the maximum number of lines that can be displayed. And in the `ZERO` field is indicates where the 0 runs are included.
+Next line displays the applied filters. In `CPU` field it shows how the handler runs are(n't) summarized across the CPUs (see [Per CPU(-core) interrupts vs. summarized](https://github.com/ondrejholecek/fortidebug/wiki/utilities-inttop.py#per-cpu-core-interrupts-vs-summarized) section for more information). It `TYPE` field it shows `soft` if softirqs are displayed, `hard` is hardware interrupts are displayed, or both. If `TOP` field is present is shows the maximum number of lines that can be displayed. And in the `ZERO` field is indicates where the 0 runs are included.
 ```
 [2019-03-02 19:58:54+01:00] (inttop) Applied filters: CPU[total] TOP[30] TYPE[soft,hard] ZERO[no]
 ```
