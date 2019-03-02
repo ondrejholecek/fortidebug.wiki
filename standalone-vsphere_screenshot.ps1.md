@@ -6,6 +6,8 @@
 
 Connects to VMware vCenter (or ESXi) and saves the contents of the graphical VM console as PNG file every time it changes. 
 
+It is useful to save the kernel crash dump when the FortiGate's kernel crashes and VM automatically reboots. Such output is not written to virtual serial port, so this seems to be the only way. FortiGate VM dims the screen after few minutes of inactivity, but it is not a problem in this case because it wakes it up when crash dump is generated.
+
 It is PowerShell script that can run on Windows 10, Linux or Mac OSX (provided that PowerShell Core is installed on the later two). 
 
 Required parameters are:
