@@ -1,3 +1,7 @@
+# Download
+
+[[vsphere_screenshot.ps1|https://raw.githubusercontent.com/ondrejholecek/fortidebug/master/standalone/vsphere_screenshot.ps1]] 
+
 # Summary
 
 Connects to VMware vCenter (or ESXi) and saves the contents of the graphical VM console as PNG file every time it changes. 
@@ -14,6 +18,16 @@ Optional parameters are:
 * `--Directory` Directory where to put the PNG files. By default it is directory `vmware-screenshot` on Desktop (Windows, Mac) or in user's home directory (Linux). It is automatically created if it does not exist.
 
 The created PNG files in the specified directory have the name composed of VM ID (like `vm-1234`), year, month, day (like `20190301` for 1st of March), hour, minute, second, millisecond (like `140046.1234` for 2 PM, 0 minutes, 46 seconds and 1234 milliseconds) when the screenshot was captured. 
+
+## Required libraries
+
+If PowerCLI (VMware utilities library for PowerShell) hasn't been installed previously, following process is necessary to download and install it first:
+
+1. Start `cmd` as Administrator
+2. Run `powershell`
+3. On PowerShell command line run `Install-Module -Name VMware.PowerCLI -Scope AllUsers`
+4. Wait for the whole installation to finish and PowerShell prompt to appear again
+5. Close the `cmd` window. 
 
 ## Examples
 
