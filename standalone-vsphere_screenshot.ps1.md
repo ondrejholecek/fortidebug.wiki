@@ -28,8 +28,9 @@ If PowerCLI (VMware utilities library for PowerShell) hasn't been installed prev
 1. Start `cmd` as Administrator
 2. Run `powershell`
 3. On PowerShell command line run `Install-Module -Name VMware.PowerCLI -Scope AllUsers`
-4. Wait for the whole installation to finish and PowerShell prompt to appear again
-5. Close the `cmd` window. 
+4. Enter 'A' to accept installation of all packages if/when it asks
+5. Wait for the whole installation to finish and PowerShell prompt to appear again
+6. Close the `cmd` window. 
 
 ## Examples
 
