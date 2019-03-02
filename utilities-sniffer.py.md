@@ -4,6 +4,8 @@ This utility runs a sniffer command on FortiGate but the packets are processed i
 
 With the output redirection on MacOSX or Linux (`wireshark -k -i <(./sniffer.py ...`), the Wireshark can be started and continuously fed with the new packets, which creates an illusion of capturing the packets on the local computer.
 
+Windows support is coming...
+
 ## Filters and interfaces
 
 The packet sniffer will be started on FortiGate with the filter specified in `--filter` argument (empty by default, ie. capturing everything) and on the interface specified by the `--interface` argument (`any` by default, ie. capturing on all interfaces). 
@@ -23,7 +25,7 @@ On the other side, restricting the capture by `--filter` and `--interface` param
 
 ### Run Wireshark and capture only the OSPF packets
 
-On Linux:
+On Linux or MacOSX:
 
 ```
 $ wireshark -k -i <(./sniffer.py  --host 1.2.3.4 --filter 'proto 89')
