@@ -8,6 +8,7 @@
 
 * [[processes_on_cpu.py|utilities/processes_on_cpu.py]] : Match all running processes and the CPU (cores) they are running on.
 * [[cputop.py|utilities/cputop.py]] : Similar to `diagnose sys top` output, but more detailed.
+* [[inttop.py|utilities/inttop.py]] : Show CPU time spent in various software and hardware interrupts handlers.
 
 # IPSec
 
