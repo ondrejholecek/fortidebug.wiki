@@ -34,7 +34,11 @@ First two lines show system wide CPU utilization (where the maximal percentage i
 [2019-03-02 19:58:54+01:00] (inttop) Overall CPU utilization: 0.0 % iowait, 0.0 % irq, 142.0 % softirq
 ```
 
-Next line displays the applied filters. In `CPU` field it shows how the handler runs are(n't) summarized across the CPUs (see [Per CPU(-core) interrupts vs. summarized](https://github.com/ondrejholecek/fortidebug/wiki/utilities-inttop.py#per-cpu-core-interrupts-vs-summarized) section for more information). It `TYPE` field it shows `soft` if softirqs are displayed, `hard` is hardware interrupts are displayed, or both. If `TOP` field is present is shows the maximum number of lines that can be displayed. And in the `ZERO` field is indicates where the 0 runs are included.
+Next line displays the applied filters in different fields: 
+* `CPU` Shows how the handler runs are(n't) summarized across the CPUs (see [Per CPU(-core) interrupts vs. summarized](https://github.com/ondrejholecek/fortidebug/wiki/utilities-inttop.py#per-cpu-core-interrupts-vs-summarized) section for more information).
+* `TYPE` Shows `soft` if softirqs are displayed, `hard` is hardware interrupts are displayed, or both.
+* `TOP` If present, it shows the maximum number of lines that can be displayed. 
+* `ZERO` Can be `yes` or `no` and indicates whether the handlers that never ran are included.
 ```
 [2019-03-02 19:58:54+01:00] (inttop) Applied filters: CPU[total] TOP[30] TYPE[soft,hard] ZERO[no]
 ```
@@ -44,9 +48,14 @@ The rest are the interrupt handler counters.
 * `SOURCE` Can be either `H` for hardware interrupt or `S` for softirq. 
 * `CPU(s)` Contains the core number associated with the interrupt handler (when summarization is disabled by default) or the string `total` when summarizing over all the CPUs or the string `selected` when summarizing only over specific CPUs.
 * `RUNS` Shows the number of the interrupt handler executions in the last interval.
-* `PERC` Out of all different handler runs in the interval, how many percents this handler did. Be careful as this is not based on CPU time but rather solely on the number of runs (... and a single run of different handlers can take different time and consume different amount of CPU resources). This is also calculated independently for hardware and software interrupts (ie. there can be two 100 % for example).
+* `PERC` Out of all different handler runs in the interval, how many percents this handler did. **Be careful** as this is not based on CPU time but rather on the number of runs (... and a single run of different handlers can take different time and consume different amount of CPU resources). This is also calculated independently for hardware and software interrupts (ie. there can be two lines showing 100 % for example).
 * `DESCRIPTION` Description of the interrupt handler. Some descriptions are taken directly from kernel and some are added by this utility to improve intelligibility. Descriptions that are too long and cut.
-
+```
+[2019-03-02 19:58:54+01:00] (inttop) LINE        SOURCE    CPU(s)       RUNS PERC  DESCRIPTION
+[2019-03-02 19:58:54+01:00] (inttop) NET_RX           S     total     163962   87  Incoming packets (NAPI)
+[2019-03-02 19:58:54+01:00] (inttop) 98               H     total      93745   30  np6_1-nturbo-tx-rx0
+[...]
+```
 
 ## Examples
 
