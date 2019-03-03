@@ -39,8 +39,11 @@ Different sorting algorithms can be applied. The command line option `--sort-by`
 
 # Example
 
+### Show all processes including kernel threads
+
 ```
 $ ./cputop.py --host 10.0.0.1 --max 30
+
 CPU per process utilization    (written by Ondrej Holecek <oholecek@fortinet.com>)
 [2019-03-03 13:06:50+01:00] (pcpu) Overall CPU utilization: 424.1 % user, 89.1 % system, 162.6 % idle
 [2019-03-03 13:06:50+01:00] (pcpu) Overall CPU utilization: 0.0 % iowait, 0.0 % irq, 149.3 % softirq
@@ -63,5 +66,48 @@ CPU per process utilization    (written by Ondrej Holecek <oholecek@fortinet.com
 [2019-03-03 13:06:50+01:00] (pcpu)    178      2 np6_0                S    0.0     6.7     0.0     5.9     5
 [2019-03-03 13:06:50+01:00] (pcpu)    212      1 miglogd              S    0.9     5.0     3.7     4.5     3
 [2019-03-03 13:06:50+01:00] (pcpu)    177      2 bcmLINK.0            S    0.0     3.3     0.0     3.0     6
+[...]
+```
+
+### Show just IPS-related processes and refresh every second
+
+```
+$ ./cputop.py --host 10.0.0.1 --max 30 --collect 1 --process ips
+
+CPU per process utilization    (written by Ondrej Holecek <oholecek@fortinet.com>)
+[2019-03-03 13:09:47+01:00] (pcpu) Overall CPU utilization: 431.8 % user, 88.4 % system, 137.7 % idle
+[2019-03-03 13:09:47+01:00] (pcpu) Overall CPU utilization: 0.0 % iowait, 0.0 % irq, 146.1 % softirq
+[2019-03-03 13:09:47+01:00] (pcpu) Applied filters: NAME[ips] TOP[30] SORT[total]
+[2019-03-03 13:09:47+01:00] (pcpu)                                         OF CONSUMED      GLOBAL
+[2019-03-03 13:09:47+01:00] (pcpu)    PID   PPID NAME             STATE   USER  SYSTEM    USER  SYSTEM  CPU#
+[2019-03-03 13:09:47+01:00] (pcpu)   9312    218 ipsengine            R   12.3    48.4    53.0    42.8     0
+[2019-03-03 13:09:47+01:00] (pcpu)   9315    218 ipsengine            R   11.4    29.5    49.3    26.1     4
+[2019-03-03 13:09:47+01:00] (pcpu)   9316    218 ipsengine            R   11.9    27.4    51.2    24.2     6
+[2019-03-03 13:09:47+01:00] (pcpu)   9313    218 ipsengine            S   12.1    11.6    52.1    10.2     3
+[2019-03-03 13:09:47+01:00] (pcpu)   9317    218 ipsengine            R   12.5     8.4    54.0     7.4     7
+[2019-03-03 13:09:47+01:00] (pcpu)   9311    218 ipsengine            R   12.9     7.4    55.8     6.5     1
+[2019-03-03 13:09:47+01:00] (pcpu)   9314    218 ipsengine            S   13.4     4.2    57.7     3.7     5
+[2019-03-03 13:09:47+01:00] (pcpu)    218      1 ipsmonitor           S    0.0     0.0     0.0     0.0     7
+[2019-03-03 13:09:47+01:00] (pcpu)    254    218 ipshelper            S    0.0     0.0     0.0     0.0     7
+```
+
+### Show only kernel threads
+
+```
+$ ./cputop.py --host 10.109.48.162 --max 30 --system
+
+CPU per process utilization    (written by Ondrej Holecek <oholecek@fortinet.com>)
+[2019-03-03 13:11:21+01:00] (pcpu) Overall CPU utilization: 396.4 % user, 85.4 % system, 141.6 % idle
+[2019-03-03 13:11:21+01:00] (pcpu) Overall CPU utilization: 0.0 % iowait, 0.0 % irq, 145.2 % softirq
+[2019-03-03 13:11:21+01:00] (pcpu) Applied filters: TOP[30] SORT[total]
+[2019-03-03 13:11:21+01:00] (pcpu)                                         OF CONSUMED      GLOBAL
+[2019-03-03 13:11:21+01:00] (pcpu)    PID   PPID NAME             STATE   USER  SYSTEM    USER  SYSTEM  CPU#
+[2019-03-03 13:11:21+01:00] (pcpu)    179      2 np6_1                R    0.0     7.5     0.0     6.4     2
+[2019-03-03 13:11:21+01:00] (pcpu)    178      2 np6_0                R    0.0     6.7     0.0     5.7     2
+[2019-03-03 13:11:21+01:00] (pcpu)    177      2 bcmLINK.0            S    0.0     4.2     0.0     3.6     2
+[2019-03-03 13:11:21+01:00] (pcpu)     15      2 ksoftirqd/2          R    0.0     3.3     0.0     2.8     2
+[2019-03-03 13:11:21+01:00] (pcpu)      3      2 ksoftirqd/0          S    0.0     2.5     0.0     2.1     0
+[2019-03-03 13:11:21+01:00] (pcpu)     23      2 ksoftirqd/4          S    0.0     0.8     0.0     0.7     4
+[2019-03-03 13:11:21+01:00] (pcpu)     31      2 ksoftirqd/6          S    0.0     0.8     0.0     0.7     6
 [...]
 ```
