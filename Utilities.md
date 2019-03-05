@@ -12,7 +12,7 @@
 
 # IPSec
 
-* [[ipsec_gateways.py|utilities/ipsec_gateways.py]] : Show changes in `diagnose vpn ipsec gateway list` (ie. IPSec phase1) output.
+* [[ipsec_gateways.py|utilities/ipsec_gateways.py]] : Show changes in established IKE SAs parameters.
 * [[ipsec_rekeys.py|utilities/ipsec_rekeys.py]] : Show changes in the current number of IKE/IPSEC security associations for each tunnel.
 * [[ipsec_ikesa_ipsecsa_counts.py|utilities/ipsec_ikesa_ipsecsa_counts.py]] : Displays the number of added or deleted IPSec SAs (ISAKMP or phase2 tunnels).
 
