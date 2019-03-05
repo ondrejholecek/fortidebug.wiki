@@ -87,7 +87,7 @@ In this case there was one IKE SA rekeying every 10 minutes and 99 IPSec SAs rek
 _Scroll to right to see everything. (Removed date & time columns to save screen space)_
 
 ```
-$ ./ipsec_rekeys.py --ignore --host 10.109.20.52 --cycle 2 --age total
+$ ./ipsec_rekeys.py --ignore --host 10.0.0.1 --cycle 2 --age total
 vdom             name                 direction  status        P1:CreAll  P1:EstAll  P2:CreAll  P2:EstAll repeat%
 root             testtunnel           responder  established          +1         +1        +99        +12      14
 root             testtunnel           responder  established           0          0          0        +87      25
