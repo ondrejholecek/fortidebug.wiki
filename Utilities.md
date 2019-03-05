@@ -14,7 +14,7 @@
 
 * [[ipsec_gateways.py|utilities/ipsec_gateways.py]] : Show changes in established IKE SAs parameters.
 * [[ipsec_rekeys.py|utilities/ipsec_rekeys.py]] : Show changes in the current number of IKE/IPSEC security associations for each tunnel.
-* [[ipsec_ikesa_ipsecsa_counts.py|utilities/ipsec_ikesa_ipsecsa_counts.py]] : Displays the number of added or deleted IPSec SAs (ISAKMP or phase2 tunnels).
+* [[ipsec_ha_sa.py|utilities/ipsec_ha_sa.py]] : Displays the number of added or deleted IKE and IPSec SAs from HA synchronization statistics.
 
 # Network
 
