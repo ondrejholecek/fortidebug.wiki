@@ -54,7 +54,7 @@ IPsec SA: created 137/1433  established 137/1433  time 0/50/1040 ms
 
 In this case there was one IKE SA rekeying every 10 minutes and 1 IPSEC SA rekeying every 2 minutes.
 
-_(Removed date & time columns to save screen space)_
+_Scroll to right to see everything. (Removed date & time columns to save screen space)_
 
 ```
 $ ./ipsec_rekeys.py --ignore --host 10.0.0.1 --cycle 1 --age total
@@ -84,7 +84,7 @@ root             testtunnel           responder  established           0        
 
 In this case there was one IKE SA rekeying every 10 minutes and 99 IPSec SAs rekeying every 2 minutes (with a rekey time slightly shifted for each).
 
-_(Removed date & time columns to save screen space)_
+_Scroll to right to see everything. (Removed date & time columns to save screen space)_
 
 ```
 $ ./ipsec_rekeys.py --ignore --host 10.109.20.52 --cycle 2 --age total
