@@ -12,7 +12,7 @@ Writes the number of IKE SAs deleted (`ha.ike.sa.del.tx`), IKE SAs added (`ha.ik
 ## Examples
 
 ```
-$ ./ipsec_ikesa_ipsecsa_counts.py --ignore --host 10.0.0.1 --cycle 1
+$ ./ipsec_ha_sa.py --ignore --host 10.0.0.1 --cycle 1
 [2019-03-05 13:09:29+01:00] (vpnsa) IKE SAs: deleted     1 added     1, IPSEC SAs: deleted   194 added     9
 [2019-03-05 13:09:34+01:00] (vpnsa) IKE SAs: deleted     0 added     0, IPSEC SAs: deleted     0 added   141
 [2019-03-05 13:09:35+01:00] (vpnsa) IKE SAs: deleted     0 added     0, IPSEC SAs: deleted     0 added    36
