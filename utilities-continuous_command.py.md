@@ -11,6 +11,10 @@ The `--command` option can repeat to run multiple commands. If the context in so
 
 You can also use the "--grep" option to only display lines matching the regular expression.
 
+# Output
+
+By default the outputs are shown on the standard output (screen), but if `--directory-output` is specified, then the output from each command for every execution if written into a separate file in this directory. The file name is composed of `hostname`.`command`.`timestamp`.
+
 ## Example:
 
 Run single command and selecting two of the output lines:
