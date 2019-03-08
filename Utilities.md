@@ -21,6 +21,7 @@
 * [[nic_utilization.py|utilization/nic_utilization.py]] : Shows the traffic levels in the interfaces, including NP6 and ISF internal interfaces.
 * [[sniffer.py|utilities/sniffer.py]] : Run sniffer on FortiGate that is showing the packets in Wireshark in real-time.
 * [[pkttop.py|utilities/pkttop.py]] : Packet size distribution statistics from kernel (not from NP).
+* [[fragtop.py|utilities/fragtop.py]] : Fragmented packets statistics.
 
 # IPS
 
