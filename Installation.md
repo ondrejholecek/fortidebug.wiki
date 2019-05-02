@@ -18,7 +18,7 @@ This is the best way to make it working if you don't want to spend too much time
 
    On Debian:
    ```
-   apt-get install python2.7 python-paramiko python-requests
+   apt-get install python2.7 python-paramiko python-requests python-crypto python-pytz
    ```
 
 ## MacOS
