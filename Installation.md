@@ -47,6 +47,6 @@ This is not recommended way for non-experienced users.
 
 ```
 apt-get install python2.7 python-pip python-dev libssl-dev
-pip install paramiko requests
+pip install paramiko requests python-crypto python-pytz
 ```
 
